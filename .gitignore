@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+
+# Keep operational request/race scripts and embedded credentials out of the public repository.
+cookie2.py
+race.py
+notepad race2.py
+race.bat
+
+# Workstation-specific extension runtime hooks.
+.github/modernize/.runtime/agent-hooks/

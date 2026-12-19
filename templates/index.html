@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Driven Multi-Cloud Security Intelligence</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background:#0f172a; color:#f8fafc; margin:0; padding:20px; }
+    .container { max-width:1440px; margin:auto; }
+    header { border-bottom:1px solid #334155; padding-bottom:12px; margin-bottom:20px; }
+    h1 { margin:0; color:#38bdf8; font-size:1.5rem; }
+    header p { color:#94a3b8; margin:4px 0 0; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+    .kpi { background:#1e293b; border-left:4px solid #38bdf8; border-radius:8px; padding:14px; }
+    .kpi span { color:#94a3b8; font-size:.8rem; display:block; }
+    .kpi strong { display:block; margin-top:4px; font-size:1.4rem; }
+    .section { background:#1e293b; border-radius:10px; padding:16px; margin-bottom:20px; }
+    .section h2 { margin:0 0 12px; font-size:1.05rem; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    th,td { padding:9px 10px; text-align:left; border-bottom:1px solid #334155; }
+    th { background:#0f172a; color:#38bdf8; }
+    tr.highlight-arm-d { background:rgba(16,185,129,.12); font-weight:600; }
+    #graph-box { height:280px; background:#0f172a; border:1px solid #334155; border-radius:8px; margin-bottom:12px; }
+    .alert-list { max-height:520px; overflow-y:auto; }
+    .alert-item { padding:10px; border:1px solid #334155; border-radius:6px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; }
+    .alert-item:hover,.alert-item.active { border-color:#38bdf8; background:#0f172a; }
+    .badge { background:#dc2626; color:white; padding:3px 8px; border-radius:4px; height:max-content; }
+    @media (max-width:900px) { .kpi-grid{grid-template-columns:repeat(2,1fr)} .two-col{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>AI-Driven Multi-Cloud Security Intelligence - Complete 7-Stage Output</h1>
+    <p>OCSF Normalization • Temporal Identity Graphs • Sliding-Window ML • CCPCS Risk Scoring • Arms A-D Evaluation</p>
+  </header>
+  <div class="section" style="border: 1px solid #38bdf8;">
+    <h2>Live Model Testing &amp; Input/Output Demonstration (Review 2 Verification)</h2>
+    <p style="color:#94a3b8; font-size:0.85rem; margin-top:-6px;">
+      Select a test scenario to send live raw multi-cloud events through OCSF Normalization, Temporal Identity Graph, and CCPCS Scoring:
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+      <button onclick="runLiveTest('attack')" style="background:#dc2626; color:#fff; border:none; padding:9px 14px; border-radius:6px; cursor:pointer; font-weight:600;">
+        Test Case 1: Multi-Cloud Privilege Escalation (True Positive)
+      </button>
+      <button onclick="runLiveTest('benign')" style="background:#059669; color:#fff; border:none; padding:9px 14px; border-radius:6px; cursor:pointer; font-weight:600;">
+        Test Case 2: Normal Single-Cloud DevOps Activity (True Negative)
+      </button>
+      <button onclick="runLiveTest('partial')" style="background:#d97706; color:#fff; border:none; padding:9px 14px; border-radius:6px; cursor:pointer; font-weight:600;">
+        Test Case 3: Cross-Cloud Read-Only Audit (Boundary Check)
+      </button>
+    </div>
+    <div id="liveTestResult" style="background:#0f172a; padding:12px; border-radius:6px; border:1px solid #334155; font-size:0.88rem; color:#cbd5e1;">
+      Click any test case button above to execute live input/output inference...
+    </div>
+  </div>
+  <div class="kpi-grid" id="kpiGrid"></div>
+  <div class="section">
+    <h2>Stage 5 &amp; 7: Complete Arm A-D Numerical Benchmark Table</h2>
+    <div style="overflow-x:auto"><table id="metricsTable"><thead><tr id="metricsHead"></tr></thead><tbody id="metricsBody"></tbody></table></div>
+  </div>
+  <div class="two-col">
+    <div class="section"><h2>Accuracy, F1-Score &amp; PR-AUC Across Arms A-D</h2><canvas id="perfChart" height="170"></canvas></div>
+    <div class="section"><h2>FPR &amp; Latency Across Arms A-D</h2><canvas id="fprChart" height="170"></canvas></div>
+  </div>
+  <div class="two-col">
+    <div class="section"><h2>Stage 6: Flagged High-Risk CCPCS Chains</h2><div class="alert-list" id="alertList"></div></div>
+    <div class="section"><h2>Stage 3 &amp; 6: Temporal Identity Graph &amp; Evidence Timeline</h2><div id="graph-box"></div>
+      <table><thead><tr><th>Step</th><th>Cloud</th><th>OCSF Activity</th><th>Target Role / Resource</th><th>Source IP</th></tr></thead><tbody id="evidenceBody"></tbody></table>
+    </div>
+  </div>
+</div>
+<script>
+const testPayloads = {
+  attack: {
+    actor_email: "test.attacker@enterprise-corp.com",
+    events: [
+      { cloud_provider: "Azure", ocsf_activity_name: "Microsoft.KeyVault/vaults/secrets/read", target_resource_or_role: "ProdKeyVault", source_ip: "185.220.156.207" },
+      { cloud_provider: "GCP", ocsf_activity_name: "SetIamPolicy", target_resource_or_role: "roles/iam.securityAdmin", source_ip: "185.220.156.207" },
+      { cloud_provider: "AWS", ocsf_activity_name: "CreateAccessKey", target_resource_or_role: "IAM_Admin_Key", source_ip: "185.220.156.207" }
+    ]
+  },
+  benign: {
+    actor_email: "devops.engineer@enterprise-corp.com",
+    events: [
+      { cloud_provider: "AWS", ocsf_activity_name: "DescribeInstances", target_resource_or_role: "EC2-Web-Server", source_ip: "10.24.18.42" },
+      { cloud_provider: "AWS", ocsf_activity_name: "GetObject", target_resource_or_role: "S3-App-Logs", source_ip: "10.24.18.42" }
+    ]
+  },
+  partial: {
+    actor_email: "auditor.compliance@enterprise-corp.com",
+    events: [
+      { cloud_provider: "AWS", ocsf_activity_name: "ListBuckets", target_resource_or_role: "AuditBucket", source_ip: "10.24.19.10" },
+      { cloud_provider: "Azure", ocsf_activity_name: "Microsoft.Resources/subscriptions/read", target_resource_or_role: "ProdSubscription", source_ip: "10.24.19.10" }
+    ]
+  }
+};
+
+function runLiveTest(type) {
+  const resultElement = document.getElementById("liveTestResult");
+  resultElement.textContent = "Running live inference...";
+  fetch("/api/test_event", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(testPayloads[type])
+  })
+  .then(r => r.ok ? r.json() : r.json().then(error => Promise.reject(new Error(error.error || "Inference failed"))))
+  .then(res => {
+    const color = res.is_suspicious ? "#f87171" : "#34d399";
+    resultElement.innerHTML = `
+      <strong>Input Actor:</strong> ${res.actor} &nbsp;|&nbsp;
+      <strong>Clouds Traversed:</strong> ${res.clouds_involved.join(" &rarr; ")} &nbsp;|&nbsp;
+      <strong>Inference Latency:</strong> ${res.inference_latency_ms} ms<br><br>
+      <strong>Computed CCPCS Score:</strong> <span style="font-size:1.1rem; font-weight:bold; color:${color};">${res.ccpcs_score} / 100</span> &nbsp;&rarr;&nbsp;
+      <strong>Model Output Verdict:</strong> <span style="font-weight:bold; color:${color};">${res.prediction}</span>
+    `;
+  })
+  .catch(error => {
+    resultElement.textContent = error.message;
+  });
+}
+
+fetch("/api/full_report").then(r=>{
+  if(!r.ok) throw new Error("Unable to load report");
+  return r.json();
+}).then(data=>{
+  const s1=data.stage_1_2_ocsf_ingestion, s3=data.stage_3_4_temporal_graph;
+  const rows=data.stage_5_7_arms_evaluation, alerts=data.stage_6_ccpcs_alerts||[];
+  const findKey=(needles, exact)=>Object.keys(rows[0]).find(k=>{
+    const n=k.toLowerCase(); return exact ? n===exact : needles.every(x=>n.includes(x));
+  });
+  const armKey=findKey(["arm"])||Object.keys(rows[0])[0];
+  const detKey=findKey(["detector"])||Object.keys(rows[0])[1];
+  const accKey=findKey([], "accuracy")||findKey(["acc"]);
+  const f1Key=findKey([], "f1_score")||findKey(["f1"]);
+  const prKey=findKey([], "pr_auc")||findKey(["pr","auc"]);
+  const fprKey=findKey([], "fpr")||findKey(["fpr"]);
+  const latKey=Object.keys(rows[0]).find(k=>k.includes("lat"));
+  const armDRandomForest=rows.find(r=>
+    String(r[armKey]).includes("Arm D")
+    && String(r[detKey]).toLowerCase().includes("randomforestclassifier")
+  );
+  const bestAcc=armDRandomForest&&accKey ? Number(armDRandomForest[accKey]) : null;
+  const bestF1=armDRandomForest&&f1Key ? Number(armDRandomForest[f1Key]) : null;
+  document.getElementById("kpiGrid").innerHTML=`
+    <div class="kpi"><span>Stages 1-2: OCSF Normalized Events</span><strong>${s1.total_normalized_events.toLocaleString()}</strong></div>
+    <div class="kpi"><span>Stage 3: Federated Identities</span><strong>${s3.unique_federated_actors}</strong></div>
+    <div class="kpi"><span>Stage 6: High-Risk Chains</span><strong>${s3.flagged_high_risk_chains}</strong></div>
+    <div class="kpi"><span>Stage 7: Peak Arm D ML Accuracy</span><strong>${bestAcc==null?"N/A":(bestAcc*100).toFixed(2)+"% ("+bestAcc+")"}${bestF1==null?"":" • F1 "+bestF1.toFixed(4)}</strong></div>`;
+  const cols=Object.keys(rows[0]);
+  document.getElementById("metricsHead").innerHTML=cols.map(c=>`<th>${c.toUpperCase()}</th>`).join("");
+  document.getElementById("metricsBody").innerHTML=rows.map(r=>{
+    const isD=String(r[armKey]).includes("Arm D");
+    return `<tr class="${isD?"highlight-arm-d":""}">${cols.map(c=>`<td>${typeof r[c]==="number"&&!Number.isInteger(r[c])?Number(r[c]).toFixed(4):r[c]}</td>`).join("")}</tr>`;
+  }).join("");
+  const rf=rows.filter(r=>String(r[detKey]).toLowerCase().includes("random"));
+  const labels=rf.map(r=>String(r[armKey]).split("(")[0].trim());
+  new Chart(document.getElementById("perfChart"),{type:"bar",data:{labels,datasets:[
+    {label:"Accuracy",data:rf.map(r=>r[accKey]),backgroundColor:"#a855f7"},
+    {label:"F1-Score",data:rf.map(r=>r[f1Key]),backgroundColor:"#38bdf8"},
+    {label:"PR-AUC",data:rf.map(r=>r[prKey]),backgroundColor:"#10b981"}
+  ]},options:{scales:{y:{min:0,max:1.05,ticks:{color:"#cbd5e1"}},x:{ticks:{color:"#cbd5e1"}}},plugins:{legend:{labels:{color:"#fff"}}}}});
+  new Chart(document.getElementById("fprChart"),{type:"line",data:{labels,datasets:[
+    {label:"FPR",data:rf.map(r=>r[fprKey]),borderColor:"#f43f5e",tension:.3},
+    {label:"Latency (ms/event)",data:rf.map(r=>r[latKey]),borderColor:"#f59e0b",tension:.3}
+  ]},options:{scales:{y:{ticks:{color:"#cbd5e1"}},x:{ticks:{color:"#cbd5e1"}}},plugins:{legend:{labels:{color:"#fff"}}}}});
+  function selectAlert(idx){
+    document.querySelectorAll(".alert-item").forEach((el,i)=>el.classList.toggle("active",i===idx));
+    const a=alerts[idx], events=a.timeline||a.events||[];
+    const actor=a.actor_email||a.federated_actor_id||"Actor";
+    const nodes=[{id:"actor",label:actor,color:"#f59e0b",font:{color:"#000"},shape:"box"}], edges=[];
+    events.forEach((ev,i)=>{
+      const nid="n"+i, cloud=ev.cloud_provider||"Cloud";
+      const col=cloud==="AWS"?"#0284c7":cloud==="Azure"?"#7c3aed":"#059669";
+      const role=String(ev.target_resource_or_role||"Role").split("/").pop();
+      nodes.push({id:nid,label:`[${cloud}]\\n${role}`,color:col,font:{color:"#fff"},shape:"ellipse"});
+      edges.push({from:i===0?"actor":"n"+(i-1),to:nid,label:`t${i+1}: ${ev.ocsf_activity_name||"Event"}`,arrows:"to",color:{color:"#94a3b8"},font:{color:"#38bdf8",size:11}});
+    });
+    const net=new vis.Network(document.getElementById("graph-box"),{nodes,edges},{
+      layout:{hierarchical:{enabled:true,direction:"LR",sortMethod:"directed",nodeSpacing:110,levelSeparation:180}},
+      physics:{enabled:false}
+    });
+    net.once("afterDrawing",()=>net.fit({animation:false}));
+    document.getElementById("evidenceBody").innerHTML=events.map((ev,i)=>`<tr><td>${i+1}</td><td>${ev.cloud_provider||"-"}</td><td>${ev.ocsf_activity_name||"-"}</td><td>${ev.target_resource_or_role||"-"}</td><td>${ev.source_ip||"-"}</td></tr>`).join("");
+  }
+  alerts.forEach((a,idx)=>{
+    const score=a.ccpcs_score??a.ccpcs??a.risk_score??a.score??"N/A";
+    const actor=a.actor_email||a.federated_actor_id||"Actor";
+    const div=document.createElement("div"); div.className="alert-item";
+    div.innerHTML=`<div><strong>${actor}</strong><br><small style="color:#94a3b8">Scenario: ${a.scenario_id||"Cross-Cloud Escalation"}</small></div><span class="badge">CCPCS ${score}</span>`;
+    div.onclick=()=>selectAlert(idx); document.getElementById("alertList").appendChild(div);
+  });
+  if(alerts.length) selectAlert(0);
+}).catch(error=>document.getElementById("kpiGrid").innerHTML=`<div class="kpi"><strong>${error.message}</strong></div>`);
+</script>
+</body>
+</html>
